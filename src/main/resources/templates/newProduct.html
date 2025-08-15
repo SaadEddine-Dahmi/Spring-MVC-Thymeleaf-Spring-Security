@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout1}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Product</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+<div class="max-w-xl mx-auto bg-white rounded-lg shadow-lg p-6">
+    <div class="mb-6 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-gray-800">Add New Product</h1>
+        <form th:action="@{/logout}" method="post" class="inline">
+            <button type="submit" class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors">
+                Logout
+            </button>
+        </form>
+    </div>
+
+    <form th:action="@{/admin/saveProduct}" method="post" class="space-y-4">
+        <div>
+            <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+            <input type="text"
+                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                   id="name"
+                   name="name"
+                   placeholder="Enter product name"
+                   th:value="${product.name}">
+            <span class="text-red-500 text-sm mt-1" th:errors="${product.name}"></span>
+        </div>
+
+        <div>
+            <label for="price" class="block text-sm font-medium text-gray-700">Price</label>
+            <input type="text"
+                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                   id="price"
+                   name="price"
+                   placeholder="Enter price"
+                   th:value="${product.price}">
+            <span class="text-red-500 text-sm mt-1" th:errors="${product.price}"></span>
+        </div>
+
+        <div>
+            <label for="quantity" class="block text-sm font-medium text-gray-700">Quantity</label>
+            <input type="text"
+                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                   id="quantity"
+                   name="quantity"
+                   placeholder="Enter quantity"
+                   th:value="${product.quantity}">
+            <span class="text-red-500 text-sm mt-1" th:errors="${product.quantity}"></span>
+        </div>
+
+        <div class="pt-4">
+            <button type="submit"
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Save Product
+            </button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

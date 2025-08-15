@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3"
+      layout:decorate="~{layout1}"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Product List</h1>
+            <p class="text-gray-500">Manage your inventory</p>
+        </div>
+        <div sec:authorize="hasAnyRole('ADMIN')">
+            <a class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors"
+               th:href="@{/admin/add}">
+                Add New Product
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+            <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" sec:authorize="hasAnyRole('ADMIN')">Actions</th>
+            </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+            <tr th:each="p:${productList}">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${p.id}"></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900" th:text="${p.name}"></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${p.price}"></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${p.quantity}"></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium" sec:authorize="hasAnyRole('ADMIN')">
+                    <form method="post" th:action="@{/admin/delete(id=${p.id})}" style="display:inline;">
+                        <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
